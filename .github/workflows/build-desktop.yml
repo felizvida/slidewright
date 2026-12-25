@@ -22,7 +22,7 @@ jobs:
       - name: Package macOS app
         run: ditto -c -k --sequesterRsrc --keepParent dist/Slidewright.app "Slidewright_macOS_${{ github.ref_name }}.zip"
       - name: Upload macOS artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Slidewright-macOS
           path: Slidewright_macOS_${{ github.ref_name }}.zip
@@ -41,7 +41,7 @@ jobs:
         shell: pwsh
         run: Compress-Archive -Path "dist\Slidewright" -DestinationPath "Slidewright_Windows_${env:GITHUB_REF_NAME}.zip" -Force
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Slidewright-Windows
           path: Slidewright_Windows_${{ github.ref_name }}.zip
